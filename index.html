@@ -40,9 +40,8 @@
                     //console.log(`Data: ${decoder.decode(record.data)}`);
                     resultsString = resultsString + `Tag Serial Number: ${serialNumber} Record type: ${record.recordType} Data: ${decoder.decode(record.data)}`;
                     }
+                    results.innerHTML = resultsString;
                 });
-
-                results.innerHTML = resultsString;
                 } catch (error) {
                 alert("NFC Scan failed:", error);
                 }
