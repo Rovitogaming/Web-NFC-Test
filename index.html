@@ -17,7 +17,6 @@
         const results = document.getElementById("results");
         results.style.display = "none";
         scanPrompt.style.display = "none";
-        let resultsString = ""
 
         scanButton.addEventListener("click", async () => {
             if ("NDEFReader" in window) {
@@ -32,15 +31,7 @@
                     scanPrompt.style.display = "none";
                     scanButton.style.display = "block";
                     results.style.display = "block";
-                    console.log(`Tag Serial Number: ${serialNumber}`);
-                    resultsString = "";
-                    for (const record of message.records) {
-                   // console.log(`Record type: ${record.recordType}`);
-                    const decoder = new TextDecoder();
-                    //console.log(`Data: ${decoder.decode(record.data)}`);
-                    resultsString = resultsString + `Tag Serial Number: ${serialNumber} Record type: ${record.recordType} Data: ${decoder.decode(record.data)}`;
-                    }
-                    results.innerHTML = resultsString;
+                    results.innerHTML = String(serialNumber);
                 });
                 } catch (error) {
                 alert("NFC Scan failed:", error);
