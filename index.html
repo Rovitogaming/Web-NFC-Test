@@ -8,26 +8,41 @@
 
 </head><body>
     <button id = "scan">NFC Test Scan</button>
+    <h1 id = "scanPrompt">Scan Tag Now!</h1>
+    <p id = "results"></p>
 
     <script>
         const scanButton = document.getElementById("scan");
+        const scanPrompt = document.getElementById("scanPrompt");
+        const results = document.getElementById("results");
+        results.style.display = "none";
+        scanPrompt.style.display = "none";
+        let resultsString = ""
 
         scanButton.addEventListener("click", async () => {
             if ("NDEFReader" in window) {
                 try {
                 const ndef = new NDEFReader();
+                scanPrompt.style.display = "block";
+                scanButton.style.display = "none";
+                results.style.display = "none";
                 await ndef.scan();
                 
                 ndef.addEventListener("reading", ({ message, serialNumber }) => {
+                    scanPrompt.style.display = "none";
+                    scanButton.style.display = "block";
+                    results.style.display = "block";
                     console.log(`Tag Serial Number: ${serialNumber}`);
+                    resultsString = "";
                     for (const record of message.records) {
-                    console.log(`Record type: ${record.recordType}`);
+                   // console.log(`Record type: ${record.recordType}`);
                     const decoder = new TextDecoder();
-                    console.log(`Data: ${decoder.decode(record.data)}`);
+                    //console.log(`Data: ${decoder.decode(record.data)}`);
+                    resultsString = resultsString + `Tag Serial Number: ${serialNumber} Record type: ${record.recordType} Data: ${decoder.decode(record.data)}`;
                     }
                 });
                 } catch (error) {
-                console.error("NFC Scan failed:", error);
+                alert("NFC Scan failed:", error);
                 }
             } else {
                 alert("Web NFC is not supported on this device/browser.");
