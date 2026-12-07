@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>NFC Test</title>
+
+</head><body>
+    <button id = "scan">NFC Test Scan</button>
+
+    <script>
+        const scanButton = document.getElementById("scan");
+
+        scanButton.addEventListener("click", async () => {
+            if ("NDEFReader" in window) {
+                try {
+                const ndef = new NDEFReader();
+                await ndef.scan();
+                
+                ndef.addEventListener("reading", ({ message, serialNumber }) => {
+                    console.log(`Tag Serial Number: ${serialNumber}`);
+                    for (const record of message.records) {
+                    console.log(`Record type: ${record.recordType}`);
+                    const decoder = new TextDecoder();
+                    console.log(`Data: ${decoder.decode(record.data)}`);
+                    }
+                });
+                } catch (error) {
+                console.error("NFC Scan failed:", error);
+                }
+            } else {
+                alert("Web NFC is not supported on this device/browser.");
+            }
+            });
+    </script>
+</body></html>
